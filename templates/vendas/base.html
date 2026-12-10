@@ -1,0 +1,27 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <title>{% block titulo %}Bilheteria{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'bilheteria.css' %}">
+  <script src="{% static 'bilheteria.js' %}" defer></script>
+</head>
+<body>
+  <header class="barra">
+    <div class="limite navega">
+      <a class="marca" href="{% url 'catalogo' %}"><span aria-hidden="true" class="selo">B</span> Bilheteria</a>
+      <nav aria-label="Navegação principal">
+        <a href="{% url 'catalogo' %}">Eventos</a>
+        <a href="{% url 'painel' %}">Painel</a>
+      </nav>
+    </div>
+  </header>
+  <main class="limite">
+    {% for message in messages %}<p class="aviso" role="status">{{ message }}</p>{% endfor %}
+    {% block conteudo %}{% endblock %}
+  </main>
+</body>
+</html>

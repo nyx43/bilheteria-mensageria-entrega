@@ -1,0 +1,100 @@
+name: bilheteria
+
+x-aplicacao: &aplicacao
+  image: bilheteria-local:1
+  build: .
+  environment: &ambiente
+    POSTGRES_HOST: db
+    POSTGRES_DB: bilheteria
+    POSTGRES_USER: bilheteria
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bilheteria_local}
+    RABBITMQ_HOST: rabbitmq
+    RABBITMQ_DEFAULT_USER: bilheteria
+    RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:-filas_local}
+    DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-chave-local-da-bilheteria-demonstracao}
+    PAGAMENTO_SEGUNDOS: ${PAGAMENTO_SEGUNDOS:-8}
+    EMISSAO_SEGUNDOS: ${EMISSAO_SEGUNDOS:-4}
+  depends_on:
+    preparar:
+      condition: service_completed_successfully
+    rabbitmq:
+      condition: service_healthy
+  restart: unless-stopped
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: bilheteria
+      POSTGRES_USER: bilheteria
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bilheteria_local}
+    volumes:
+      - postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "bilheteria", "-d", "bilheteria"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  rabbitmq:
+    image: rabbitmq:4.2.5-management
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: bilheteria
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:-filas_local}
+    ports:
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - rabbitmq:/var/lib/rabbitmq
+      - ./rabbitmq.conf:/etc/rabbitmq/conf.d/20-bilheteria.conf:ro
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_listener", "5672"]
+      interval: 5s
+      timeout: 10s
+      retries: 24
+    restart: unless-stopped
+
+  preparar:
+    <<: *aplicacao
+    environment:
+      <<: *ambiente
+      DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:-aula_local}
+    command: ["sh", "-ec", "python manage.py migrate --noinput && python manage.py preparar_demo"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  web:
+    <<: *aplicacao
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+
+  publicador:
+    <<: *aplicacao
+    command: ["python", "manage.py", "publicar"]
+
+  worker-pagamentos:
+    <<: *aplicacao
+    command: ["celery", "-A", "config", "worker", "-Q", "pagamentos", "-n", "pagamentos@%h", "-c", "1", "-l", "INFO"]
+    stop_grace_period: 20s
+
+  worker-ingressos:
+    <<: *aplicacao
+    command: ["celery", "-A", "config", "worker", "-Q", "ingressos", "-n", "ingressos@%h", "-c", "1", "-l", "INFO"]
+    stop_grace_period: 20s
+
+  worker-notificacoes:
+    <<: *aplicacao
+    command: ["celery", "-A", "config", "worker", "-Q", "notificacoes", "-n", "notificacoes@%h", "-c", "1", "-l", "INFO"]
+    stop_grace_period: 20s
+
+volumes:
+  postgres:
+  rabbitmq:

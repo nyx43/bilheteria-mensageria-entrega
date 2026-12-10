@@ -1,0 +1,26 @@
+{% extends "vendas/base.html" %}
+{% block titulo %}Eventos | Bilheteria{% endblock %}
+{% block conteudo %}
+<section class="introducao">
+  <h1>Eventos à venda</h1>
+  <p>Escolha um evento e acompanhe a emissão dos seus ingressos pelo link da compra.</p>
+</section>
+<div class="grade-eventos">
+  {% for evento in eventos %}
+    <article class="evento">
+      <div class="faixa-evento"><time datetime="{{ evento.data_hora|date:'c' }}"><b>{{ evento.data_hora|date:'d' }}</b><span>{{ evento.data_hora|date:'M' }}</span></time><span>{{ evento.data_hora|date:"H:i" }}</span></div>
+      <div class="detalhe-evento">
+        <p class="local">{{ evento.local }}</p>
+        <h2>{{ evento.nome }}</h2>
+        <p>{{ evento.descricao }}</p>
+        <div class="bilhete">
+          <div><strong>R$ {{ evento.valor_unitario }}</strong><small>Em estoque · {{ evento.disponiveis }}</small></div>
+          <a class="botao" href="{% url 'comprar' evento.pk %}">Comprar <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </article>
+  {% empty %}
+    <p class="superficie">Não há eventos disponíveis no momento.</p>
+  {% endfor %}
+</div>
+{% endblock %}

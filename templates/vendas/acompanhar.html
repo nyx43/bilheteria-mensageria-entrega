@@ -1,0 +1,20 @@
+{% extends "vendas/base.html" %}
+{% block titulo %}Acompanhar compra | Bilheteria{% endblock %}
+{% block conteudo %}
+<a class="voltar" href="{% url 'catalogo' %}">← Eventos</a>
+<section class="introducao curta">
+  <h1>Acompanhe sua compra</h1>
+  <p>{{ compra.evento.nome }} · {{ compra.quantidade }} ingresso(s) · R$ {{ compra.total }}</p>
+  <p>Guarde o link desta página para consultar seus ingressos.</p>
+</section>
+<section class="superficie rastreio" data-status-url="{% url 'estado' compra.codigo %}">
+  <h2>Andamento</h2>
+  <p class="estado" data-rotulo role="status">{{ compra.get_status_display }}</p>
+  <p data-reserva hidden>A reserva foi liberada e os ingressos voltaram ao estoque.</p>
+  <p data-erro class="erro" role="status" hidden>Não foi possível atualizar agora. Tentando reconectar.</p>
+  <div data-ingressos hidden>
+    <h3>Seus ingressos</h3>
+    <ol class="ingressos" data-lista></ol>
+  </div>
+</section>
+{% endblock %}

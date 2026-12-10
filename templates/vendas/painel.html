@@ -1,0 +1,40 @@
+{% extends "vendas/base.html" %}
+{% block titulo %}Painel | Bilheteria{% endblock %}
+{% block conteudo %}
+<header class="introducao curta">
+  <h1>Painel de operações</h1>
+  <div class="atalhos"><a href="{% url 'admin:vendas_evento_changelist' %}">Gerenciar eventos ↗</a><a href="{% url 'admin:vendas_compra_changelist' %}">Todas as compras ↗</a><a href="http://localhost:15672/#/queues" target="_blank" rel="noopener">Filas no RabbitMQ ↗</a></div>
+</header>
+<div data-painel-url="{% url 'dados_painel' %}">
+  <dl class="metricas" aria-label="Indicadores">
+    <div><dt>Eventos</dt><dd data-metrica="eventos">…</dd></div>
+    <div><dt>Compras</dt><dd data-metrica="compras">…</dd></div>
+    <div><dt>Pendentes</dt><dd data-metrica="pendentes">…</dd></div>
+    <div><dt>Concluídas</dt><dd data-metrica="concluidas">…</dd></div>
+    <div><dt>Pagamentos aprovados</dt><dd data-metrica="aprovados">…</dd></div>
+    <div><dt>Pagamentos recusados</dt><dd data-metrica="recusados">…</dd></div>
+    <div><dt>Ingressos emitidos</dt><dd data-metrica="ingressos">…</dd></div>
+    <div><dt>Compras com falha</dt><dd data-metrica="falhas">…</dd></div>
+  </dl>
+  <section class="superficie simulacao">
+    <h2>Simular demanda</h2>
+    <p>Cada solicitação tenta reservar um ingresso do evento selecionado.</p>
+    <form method="post" action="{% url 'simular' %}">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="botao" type="submit">Gerar solicitações</button>
+    </form>
+  </section>
+  <section class="superficie historico">
+    <h2>Últimas compras</h2>
+    <p data-erro class="erro" role="status" hidden>Não foi possível atualizar agora. Tentando reconectar.</p>
+    <p data-vazio hidden>Nenhuma compra registrada.</p>
+    <div class="rolagem">
+      <table>
+        <thead><tr><th scope="col">Evento</th><th scope="col">Ingressos</th><th scope="col">Status</th><th scope="col">Hora</th><th scope="col">Compra</th></tr></thead>
+        <tbody data-compras></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,528 @@
+{
+  "workers_pagamento": 1,
+  "compras_concluidas": 10,
+  "pagamento_simulado_s": 8,
+  "emissao_simulada_s": 4,
+  "tempo_pagamentos_s": 80.53,
+  "tempo_lote_completo_s": 84.94,
+  "pico_prontas": 9,
+  "pico_sem_ack": 1,
+  "amostras_fila_pagamentos": [
+    {
+      "segundos": 0.15,
+      "prontas": 0,
+      "sem_ack": 0,
+      "pagamentos_finalizados": 0
+    },
+    {
+      "segundos": 1.15,
+      "prontas": 0,
+      "sem_ack": 0,
+      "pagamentos_finalizados": 0
+    },
+    {
+      "segundos": 2.16,
+      "prontas": 0,
+      "sem_ack": 0,
+      "pagamentos_finalizados": 0
+    },
+    {
+      "segundos": 3.16,
+      "prontas": 0,
+      "sem_ack": 0,
+      "pagamentos_finalizados": 0
+    },
+    {
+      "segundos": 4.16,
+      "prontas": 0,
+      "sem_ack": 0,
+      "pagamentos_finalizados": 0
+    },
+    {
+      "segundos": 5.17,
+      "prontas": 9,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 0
+    },
+    {
+      "segundos": 6.17,
+      "prontas": 9,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 0
+    },
+    {
+      "segundos": 7.18,
+      "prontas": 9,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 0
+    },
+    {
+      "segundos": 8.18,
+      "prontas": 9,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 0
+    },
+    {
+      "segundos": 9.18,
+      "prontas": 9,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 1
+    },
+    {
+      "segundos": 10.19,
+      "prontas": 8,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 1
+    },
+    {
+      "segundos": 11.19,
+      "prontas": 8,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 1
+    },
+    {
+      "segundos": 12.19,
+      "prontas": 8,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 1
+    },
+    {
+      "segundos": 13.2,
+      "prontas": 8,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 1
+    },
+    {
+      "segundos": 14.2,
+      "prontas": 8,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 1
+    },
+    {
+      "segundos": 15.21,
+      "prontas": 8,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 1
+    },
+    {
+      "segundos": 16.22,
+      "prontas": 8,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 1
+    },
+    {
+      "segundos": 17.23,
+      "prontas": 8,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 2
+    },
+    {
+      "segundos": 18.24,
+      "prontas": 8,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 2
+    },
+    {
+      "segundos": 19.25,
+      "prontas": 8,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 2
+    },
+    {
+      "segundos": 20.26,
+      "prontas": 7,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 2
+    },
+    {
+      "segundos": 21.27,
+      "prontas": 7,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 2
+    },
+    {
+      "segundos": 22.28,
+      "prontas": 7,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 2
+    },
+    {
+      "segundos": 23.3,
+      "prontas": 7,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 2
+    },
+    {
+      "segundos": 24.31,
+      "prontas": 7,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 2
+    },
+    {
+      "segundos": 25.32,
+      "prontas": 7,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 3
+    },
+    {
+      "segundos": 26.33,
+      "prontas": 7,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 3
+    },
+    {
+      "segundos": 27.33,
+      "prontas": 7,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 3
+    },
+    {
+      "segundos": 28.34,
+      "prontas": 7,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 3
+    },
+    {
+      "segundos": 29.35,
+      "prontas": 7,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 3
+    },
+    {
+      "segundos": 30.36,
+      "prontas": 6,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 3
+    },
+    {
+      "segundos": 31.37,
+      "prontas": 6,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 3
+    },
+    {
+      "segundos": 32.37,
+      "prontas": 6,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 4
+    },
+    {
+      "segundos": 33.38,
+      "prontas": 6,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 4
+    },
+    {
+      "segundos": 34.39,
+      "prontas": 6,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 4
+    },
+    {
+      "segundos": 35.4,
+      "prontas": 5,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 4
+    },
+    {
+      "segundos": 36.41,
+      "prontas": 5,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 4
+    },
+    {
+      "segundos": 37.42,
+      "prontas": 5,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 4
+    },
+    {
+      "segundos": 38.42,
+      "prontas": 5,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 4
+    },
+    {
+      "segundos": 39.43,
+      "prontas": 5,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 4
+    },
+    {
+      "segundos": 40.44,
+      "prontas": 5,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 5
+    },
+    {
+      "segundos": 41.45,
+      "prontas": 5,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 5
+    },
+    {
+      "segundos": 42.47,
+      "prontas": 5,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 5
+    },
+    {
+      "segundos": 43.48,
+      "prontas": 5,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 5
+    },
+    {
+      "segundos": 44.49,
+      "prontas": 5,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 5
+    },
+    {
+      "segundos": 45.49,
+      "prontas": 4,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 5
+    },
+    {
+      "segundos": 46.5,
+      "prontas": 4,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 5
+    },
+    {
+      "segundos": 47.5,
+      "prontas": 4,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 5
+    },
+    {
+      "segundos": 48.5,
+      "prontas": 4,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 6
+    },
+    {
+      "segundos": 49.51,
+      "prontas": 4,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 6
+    },
+    {
+      "segundos": 50.51,
+      "prontas": 3,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 6
+    },
+    {
+      "segundos": 51.52,
+      "prontas": 3,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 6
+    },
+    {
+      "segundos": 52.52,
+      "prontas": 3,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 6
+    },
+    {
+      "segundos": 53.52,
+      "prontas": 3,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 6
+    },
+    {
+      "segundos": 54.53,
+      "prontas": 3,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 6
+    },
+    {
+      "segundos": 55.53,
+      "prontas": 3,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 6
+    },
+    {
+      "segundos": 56.54,
+      "prontas": 3,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 7
+    },
+    {
+      "segundos": 57.54,
+      "prontas": 3,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 7
+    },
+    {
+      "segundos": 58.54,
+      "prontas": 3,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 7
+    },
+    {
+      "segundos": 59.55,
+      "prontas": 3,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 7
+    },
+    {
+      "segundos": 60.55,
+      "prontas": 2,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 7
+    },
+    {
+      "segundos": 61.55,
+      "prontas": 2,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 7
+    },
+    {
+      "segundos": 62.56,
+      "prontas": 2,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 7
+    },
+    {
+      "segundos": 63.56,
+      "prontas": 2,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 7
+    },
+    {
+      "segundos": 64.57,
+      "prontas": 2,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 8
+    },
+    {
+      "segundos": 65.58,
+      "prontas": 2,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 8
+    },
+    {
+      "segundos": 66.59,
+      "prontas": 2,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 8
+    },
+    {
+      "segundos": 67.6,
+      "prontas": 2,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 8
+    },
+    {
+      "segundos": 68.62,
+      "prontas": 2,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 8
+    },
+    {
+      "segundos": 69.63,
+      "prontas": 2,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 8
+    },
+    {
+      "segundos": 70.64,
+      "prontas": 1,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 8
+    },
+    {
+      "segundos": 71.65,
+      "prontas": 1,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 8
+    },
+    {
+      "segundos": 72.66,
+      "prontas": 1,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 9
+    },
+    {
+      "segundos": 73.67,
+      "prontas": 1,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 9
+    },
+    {
+      "segundos": 74.68,
+      "prontas": 1,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 9
+    },
+    {
+      "segundos": 75.69,
+      "prontas": 0,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 9
+    },
+    {
+      "segundos": 76.7,
+      "prontas": 0,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 9
+    },
+    {
+      "segundos": 77.7,
+      "prontas": 0,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 9
+    },
+    {
+      "segundos": 78.71,
+      "prontas": 0,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 9
+    },
+    {
+      "segundos": 79.72,
+      "prontas": 0,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 9
+    },
+    {
+      "segundos": 80.72,
+      "prontas": 0,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 10
+    },
+    {
+      "segundos": 81.73,
+      "prontas": 0,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 10
+    },
+    {
+      "segundos": 82.74,
+      "prontas": 0,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 10
+    },
+    {
+      "segundos": 83.74,
+      "prontas": 0,
+      "sem_ack": 1,
+      "pagamentos_finalizados": 10
+    },
+    {
+      "segundos": 84.76,
+      "prontas": 0,
+      "sem_ack": 0,
+      "pagamentos_finalizados": 10
+    },
+    {
+      "segundos": 85.79,
+      "prontas": 0,
+      "sem_ack": 0,
+      "pagamentos_finalizados": 10
+    }
+  ]
+}

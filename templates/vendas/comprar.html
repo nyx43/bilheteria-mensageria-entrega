@@ -1,0 +1,22 @@
+{% extends "vendas/base.html" %}
+{% block titulo %}Comprar | {{ evento.nome }}{% endblock %}
+{% block conteudo %}
+<a class="voltar" href="{% url 'catalogo' %}">← Eventos</a>
+<div class="duas-colunas">
+  <section>
+    <h1>{{ evento.nome }}</h1>
+    <p>{{ evento.local }} · {{ evento.data_hora|date:"d/m/Y, H:i" }}</p>
+    <p>{{ evento.descricao }}</p>
+    <p class="preco">R$ {{ evento.valor_unitario }} <small>por ingresso</small></p>
+    <p>{{ evento.disponiveis }} em estoque · {{ evento.get_status_display }}</p>
+  </section>
+  <section class="superficie">
+    <h2>Reservar ingressos</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="botao" type="submit">Confirmar reserva &nbsp; ↗</button>
+    </form>
+  </section>
+</div>
+{% endblock %}
